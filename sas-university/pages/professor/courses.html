@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Courses - SAS University</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">SAS</div>
+                <div>
+                    <div class="logo-text">SAS University</div>
+                    <div class="logo-sub">Professor Portal</div>
+                </div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a></li>
+                <li><a href="profile.html"><span class="nav-icon">👤</span> Profile</a></li>
+                <li><a href="courses.html" class="active"><span class="nav-icon">📚</span> My Courses</a></li>
+                <li><a href="enrollment.html"><span class="nav-icon">📝</span> Enrollment</a></li>
+                <li><a href="schedule.html"><span class="nav-icon">📅</span> Schedule</a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar" id="sidebar-avatar">P</div>
+                <div>
+                    <div class="user-name" id="sidebar-name">Professor</div>
+                    <div class="user-role" id="sidebar-role">Professor</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-header">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+                <h1 class="page-title">My Courses</h1>
+            </div>
+            <div class="header-actions">
+                <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+                <button class="btn btn-danger btn-sm" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div class="content-body">
+            <div class="search-bar" style="margin-bottom: 24px; max-width: 500px;">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="courseSearch" placeholder="Search courses...">
+            </div>
+
+            <div class="table-container">
+                <table class="data-table" id="coursesTable">
+                    <thead>
+                        <tr>
+                            <th>Course ID</th>
+                            <th>Course Name</th>
+                            <th>Students</th>
+                            <th>Avg Grade</th>
+                            <th>Time</th>
+                            <th>Exam Time</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>CS-301</strong></td>
+                            <td>Advanced Algorithms</td>
+                            <td>45</td>
+                            <td>84%</td>
+                            <td>Mon/Wed/Fri 9:00 AM</td>
+                            <td>Dec 15, 2024</td>
+                            <td>
+                                <a href="course-detail.html?id=CS-301" class="btn btn-sm btn-secondary">👁️ View</a>
+                                <button class="btn btn-sm btn-secondary">✏️ Edit</button>
+                                <button class="btn btn-sm btn-danger">🗑️ Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>CS-201</strong></td>
+                            <td>Data Structures</td>
+                            <td>55</td>
+                            <td>79%</td>
+                            <td>Tue/Thu 2:00 PM</td>
+                            <td>Dec 18, 2024</td>
+                            <td>
+                                <a href="course-detail.html?id=CS-201" class="btn btn-sm btn-secondary">👁️ View</a>
+                                <button class="btn btn-sm btn-secondary">✏️ Edit</button>
+                                <button class="btn btn-sm btn-danger">🗑️ Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>CS-401</strong></td>
+                            <td>Machine Learning</td>
+                            <td>30</td>
+                            <td>88%</td>
+                            <td>Mon/Wed 10:00 AM</td>
+                            <td>Dec 20, 2024</td>
+                            <td>
+                                <a href="course-detail.html?id=CS-401" class="btn btn-sm btn-secondary">👁️ View</a>
+                                <button class="btn btn-sm btn-secondary">✏️ Edit</button>
+                                <button class="btn btn-sm btn-danger">🗑️ Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>CS-101</strong></td>
+                            <td>Introduction to Programming</td>
+                            <td>80</td>
+                            <td>85%</td>
+                            <td>Tue/Thu 9:00 AM</td>
+                            <td>Dec 16, 2024</td>
+                            <td>
+                                <a href="course-detail.html?id=CS-101" class="btn btn-sm btn-secondary">👁️ View</a>
+                                <button class="btn btn-sm btn-secondary">✏️ Edit</button>
+                                <button class="btn btn-sm btn-danger">🗑️ Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>CS-501</strong></td>
+                            <td>Distributed Systems</td>
+                            <td>25</td>
+                            <td>81%</td>
+                            <td>Wed/Fri 1:00 PM</td>
+                            <td>Dec 22, 2024</td>
+                            <td>
+                                <a href="course-detail.html?id=CS-501" class="btn btn-sm btn-secondary">👁️ View</a>
+                                <button class="btn btn-sm btn-secondary">✏️ Edit</button>
+                                <button class="btn btn-sm btn-danger">🗑️ Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="../../js/main.js"></script>
+    <script>filterTable('courseSearch', 'coursesTable');</script>
+</body>
+</html>

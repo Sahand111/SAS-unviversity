@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SAS University</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-container">
+            <div class="auth-card fade-in">
+                <div class="auth-logo">
+                    <h1>SAS</h1>
+                    <p>SAS University - Student Academic System</p>
+                </div>
+                
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label class="form-label">Username</label>
+                        <input type="text" class="form-input" id="username" placeholder="Enter your username" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <div class="input-group">
+                            <input type="password" class="form-input" id="password" placeholder="Enter your password" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('password', this)">👁️</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" style="display: flex; justify-content: space-between; align-items: center;">
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; color: var(--text-secondary);">
+                            <input type="checkbox" style="width: 16px; height: 16px;">
+                            Remember me
+                        </label>
+                        <a href="#" style="font-size: 14px; color: var(--accent-secondary);">Forgot password?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                        Sign In
+                    </button>
+                </form>
+                
+                <div class="auth-footer">
+                    Don't have an account? <a href="pages/signup.html">Create an account</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        function handleLogin(e) {
+            e.preventDefault();
+            const role = localStorage.getItem('userRole') || 'student';
+            const name = localStorage.getItem('userName') || 'John Doe';
+            
+            showToast('Login successful! Redirecting...', 'success');
+            
+            setTimeout(() => {
+                if (role === 'admin') {
+                    window.location.href = 'pages/admin/dashboard.html';
+                } else if (role === 'professor') {
+                    window.location.href = 'pages/professor/dashboard.html';
+                } else {
+                    window.location.href = 'pages/student/dashboard.html';
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

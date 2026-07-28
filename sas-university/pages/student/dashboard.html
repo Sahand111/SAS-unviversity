@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - SAS University</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">SAS</div>
+                <div>
+                    <div class="logo-text">SAS University</div>
+                    <div class="logo-sub">Student Portal</div>
+                </div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="dashboard.html" class="active"><span class="nav-icon">📊</span> Dashboard</a></li>
+                <li><a href="profile.html"><span class="nav-icon">👤</span> Profile</a></li>
+                <li><a href="courses.html"><span class="nav-icon">📚</span> My Courses</a></li>
+                <li><a href="enrollment.html"><span class="nav-icon">📝</span> Enrollment</a></li>
+                <li><a href="grades.html"><span class="nav-icon">📊</span> Grades</a></li>
+                <li><a href="schedule.html"><span class="nav-icon">📅</span> Schedule</a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar" id="sidebar-avatar">S</div>
+                <div>
+                    <div class="user-name" id="sidebar-name">Student</div>
+                    <div class="user-role" id="sidebar-role">Student</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-header">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+                <h1 class="page-title">Dashboard</h1>
+            </div>
+            <div class="header-actions">
+                <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+                <button class="btn btn-danger btn-sm" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div class="content-body">
+            <div class="welcome-banner">
+                <div>
+                    <h1>Hello, <span id="welcome-name">John</span>! 👋</h1>
+                    <p>Welcome back to your student dashboard.</p>
+                </div>
+                <div class="date-display" id="current-date">
+                    <div class="date-day">Loading...</div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">📚</div>
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">Active Courses</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red">⚠️</div>
+                    <div class="stat-value">3</div>
+                    <div class="stat-label">Overdue Tasks</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">📊</div>
+                    <div class="stat-value">84.2%</div>
+                    <div class="stat-label">Average Grade</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">📅</div>
+                    <div class="stat-value">92%</div>
+                    <div class="stat-label">Attendance</div>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>📚 Upcoming Classes</h3>
+                        <a href="schedule.html" class="btn btn-sm btn-secondary">Full Schedule</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="course-card" style="margin-bottom: 12px;">
+                            <div class="course-header">
+                                <span class="course-code">CS-301</span>
+                                <span style="font-size: 12px; color: var(--text-muted);">Today, 9:00 AM</span>
+                            </div>
+                            <div class="course-name">Advanced Algorithms</div>
+                            <div class="course-meta">
+                                <span>👨‍🏫 Dr. Smith</span>
+                                <span>📍 Hall A-102</span>
+                            </div>
+                            <div style="margin-top: 12px;">
+                                <button class="enter-class-btn">Enter Class</button>
+                            </div>
+                        </div>
+                        <div class="course-card" style="margin-bottom: 12px;">
+                            <div class="course-header">
+                                <span class="course-code">MATH-205</span>
+                                <span style="font-size: 12px; color: var(--text-muted);">Today, 11:00 AM</span>
+                            </div>
+                            <div class="course-name">Linear Algebra</div>
+                            <div class="course-meta">
+                                <span>👨‍🏫 Prof. Johnson</span>
+                                <span>📍 Hall B-205</span>
+                            </div>
+                            <div style="margin-top: 12px;">
+                                <button class="enter-class-btn">Enter Class</button>
+                            </div>
+                        </div>
+                        <div class="course-card">
+                            <div class="course-header">
+                                <span class="course-code">PHY-401</span>
+                                <span style="font-size: 12px; color: var(--text-muted);">Today, 2:00 PM</span>
+                            </div>
+                            <div class="course-name">Quantum Mechanics</div>
+                            <div class="course-meta">
+                                <span>👨‍🏫 Dr. Brown</span>
+                                <span>📍 Lab C-301</span>
+                            </div>
+                            <div style="margin-top: 12px;">
+                                <button class="enter-class-btn">Enter Class</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>📋 Upcoming Assignments</h3>
+                        <a href="courses.html" class="btn btn-sm btn-secondary">View All</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="assignment-item high-priority">
+                            <div class="assignment-icon">📝</div>
+                            <div class="assignment-info">
+                                <div class="assignment-name">Algorithm Analysis Report</div>
+                                <div class="assignment-meta">CS-301 • Due: Tomorrow, 11:59 PM</div>
+                            </div>
+                            <span class="assignment-priority high">High</span>
+                        </div>
+                        <div class="assignment-item medium-priority">
+                            <div class="assignment-icon">🔬</div>
+                            <div class="assignment-info">
+                                <div class="assignment-name">Quantum Lab Experiment</div>
+                                <div class="assignment-meta">PHY-401 • Due: Jul 15, 2024</div>
+                            </div>
+                            <span class="assignment-priority medium">Medium</span>
+                        </div>
+                        <div class="assignment-item low-priority">
+                            <div class="assignment-icon">📐</div>
+                            <div class="assignment-info">
+                                <div class="assignment-name">Matrix Operations HW</div>
+                                <div class="assignment-meta">MATH-205 • Due: Jul 18, 2024</div>
+                            </div>
+                            <span class="assignment-priority low">Low</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 24px;">
+                <div class="card-header">
+                    <h3>📈 Academic Progress</h3>
+                </div>
+                <div class="card-body">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px;">
+                        <div style="text-align: center;">
+                            <svg class="progress-ring" viewBox="0 0 120 120">
+                                <circle class="progress-ring-bg" cx="60" cy="60" r="52"/>
+                                <circle class="progress-ring-fill" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="52"/>
+                                <text class="progress-ring-text" x="60" y="65" text-anchor="middle">84%</text>
+                            </svg>
+                            <div style="margin-top: 12px; font-weight: 600;">Overall GPA</div>
+                            <div style="font-size: 13px; color: var(--text-muted);">3.36 / 4.0</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <svg class="progress-ring" viewBox="0 0 120 120">
+                                <circle class="progress-ring-bg" cx="60" cy="60" r="52"/>
+                                <circle class="progress-ring-fill" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="98"/>
+                                <text class="progress-ring-text" x="60" y="65" text-anchor="middle">70%</text>
+                            </svg>
+                            <div style="margin-top: 12px; font-weight: 600;">Credits Completed</div>
+                            <div style="font-size: 13px; color: var(--text-muted);">84 / 120 Credits</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <svg class="progress-ring" viewBox="0 0 120 120">
+                                <circle class="progress-ring-bg" cx="60" cy="60" r="52"/>
+                                <circle class="progress-ring-fill" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="33"/>
+                                <text class="progress-ring-text" x="60" y="65" text-anchor="middle">90%</text>
+                            </svg>
+                            <div style="margin-top: 12px; font-weight: 600;">Attendance</div>
+                            <div style="font-size: 13px; color: var(--text-muted);">92 / 102 Classes</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <svg class="progress-ring" viewBox="0 0 120 120">
+                                <circle class="progress-ring-bg" cx="60" cy="60" r="52"/>
+                                <circle class="progress-ring-fill" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="65"/>
+                                <text class="progress-ring-text" x="60" y="65" text-anchor="middle">80%</text>
+                            </svg>
+                            <div style="margin-top: 12px; font-weight: 600;">Assignments Done</div>
+                            <div style="font-size: 13px; color: var(--text-muted);">16 / 20 Tasks</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../../js/main.js"></script>
+</body>
+</html>

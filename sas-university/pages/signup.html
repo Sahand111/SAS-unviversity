@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - SAS University</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .role-selector { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+        .role-option {
+            padding: 20px; border: 2px solid var(--border-color); border-radius: var(--radius);
+            text-align: center; cursor: pointer; transition: var(--transition); background: var(--bg-secondary);
+        }
+        .role-option:hover { border-color: var(--accent-secondary); }
+        .role-option.selected { border-color: var(--accent-secondary); background: var(--accent-light); }
+        .role-option .role-icon { font-size: 32px; margin-bottom: 8px; }
+        .role-option .role-name { font-weight: 600; font-size: 14px; }
+        .signup-fields { display: none; }
+        .signup-fields.active { display: block; animation: fadeIn 0.3s ease; }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media (max-width: 480px) { .two-col { grid-template-columns: 1fr; } .role-selector { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-container">
+            <div class="auth-card fade-in" style="max-width: 600px;">
+                <div class="auth-logo">
+                    <h1>SAS</h1>
+                    <p>Create Your Account - SAS University</p>
+                </div>
+                
+                <form id="signupForm" onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <label class="form-label">Select a Role</label>
+                        <div class="role-selector">
+                            <div class="role-option" onclick="selectRole('student', this)">
+                                <div class="role-icon">🎓</div>
+                                <div class="role-name">Student</div>
+                            </div>
+                            <div class="role-option" onclick="selectRole('professor', this)">
+                                <div class="role-icon">👨‍🏫</div>
+                                <div class="role-name">Professor</div>
+                            </div>
+                            <div class="role-option" onclick="selectRole('admin', this)">
+                                <div class="role-icon">⚙️</div>
+                                <div class="role-name">Admin</div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="selectedRole" required>
+                    </div>
+                    
+                    <div class="two-col">
+                        <div class="form-group">
+                            <label class="form-label">First Name</label>
+                            <input type="text" class="form-input" id="firstname" placeholder="First name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" class="form-input" id="lastname" placeholder="Last name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="two-col">
+                        <div class="form-group">
+                            <label class="form-label">Date of Birth</label>
+                            <input type="date" class="form-input" id="dob" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">National ID</label>
+                            <input type="text" class="form-input" id="nationalId" placeholder="National ID" required>
+                        </div>
+                    </div>
+                    
+                    <div id="studentFields" class="signup-fields">
+                        <div class="form-group">
+                            <label class="form-label">Field of Study</label>
+                            <input type="text" class="form-input" id="studentField" placeholder="e.g. Computer Science">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Degree</label>
+                            <select class="form-select" id="studentDegree">
+                                <option value="">Select Degree</option>
+                                <option value="bachelor">Bachelor's</option>
+                                <option value="master">Master's</option>
+                                <option value="phd">PhD</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div id="professorFields" class="signup-fields">
+                        <div class="form-group">
+                            <label class="form-label">Field of Study</label>
+                            <input type="text" class="form-input" id="profField" placeholder="e.g. Computer Science">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Department</label>
+                            <input type="text" class="form-input" id="profDept" placeholder="e.g. Engineering">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Office</label>
+                            <input type="text" class="form-input" id="profOffice" placeholder="e.g. Building A, Room 302">
+                        </div>
+                    </div>
+                    
+                    <div id="adminFields" class="signup-fields">
+                        <div class="form-group">
+                            <label class="form-label">Role Title</label>
+                            <input type="text" class="form-input" id="adminTitle" placeholder="e.g. System Administrator">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Department</label>
+                            <input type="text" class="form-input" id="adminDept" placeholder="e.g. IT Department">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" id="email" placeholder="your@email.com" required>
+                    </div>
+                    
+                    <div class="two-col">
+                        <div class="form-group">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-input" id="phone" placeholder="+1 234 567 8900" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Address</label>
+                            <input type="text" class="form-input" id="address" placeholder="Your address" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <div class="input-group">
+                            <input type="password" class="form-input" id="signupPassword" placeholder="Create a password" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('signupPassword', this)">👁️</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Confirm Password</label>
+                        <div class="input-group">
+                            <input type="password" class="form-input" id="confirmPassword" placeholder="Confirm password" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword', this)">👁️</button>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                        Create Account
+                    </button>
+                </form>
+                
+                <div class="auth-footer">
+                    Already have an account? <a href="../index.html">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function selectRole(role, el) {
+            document.querySelectorAll('.role-option').forEach(o => o.classList.remove('selected'));
+            el.classList.add('selected');
+            document.getElementById('selectedRole').value = role;
+            
+            document.querySelectorAll('.signup-fields').forEach(f => f.classList.remove('active'));
+            if (role === 'student') document.getElementById('studentFields').classList.add('active');
+            if (role === 'professor') document.getElementById('professorFields').classList.add('active');
+            if (role === 'admin') document.getElementById('adminFields').classList.add('active');
+        }
+        
+        function handleSignup(e) {
+            e.preventDefault();
+            const role = document.getElementById('selectedRole').value;
+            if (!role) {
+                showToast('Please select a role', 'error');
+                return;
+            }
+            const firstname = document.getElementById('firstname').value;
+            const lastname = document.getElementById('lastname').value;
+            
+            localStorage.setItem('userRole', role);
+            localStorage.setItem('userName', firstname + ' ' + lastname);
+            
+            showToast('Account created successfully!', 'success');
+            setTimeout(() => {
+                window.location.href = '../index.html';
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

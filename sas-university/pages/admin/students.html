@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Students - SAS University</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">SAS</div>
+                <div>
+                    <div class="logo-text">SAS University</div>
+                    <div class="logo-sub">Admin Portal</div>
+                </div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a></li>
+                <li><a href="profile.html"><span class="nav-icon">👤</span> Profile</a></li>
+                <li><a href="courses.html"><span class="nav-icon">📚</span> All Courses</a></li>
+                <li><a href="students.html" class="active"><span class="nav-icon">🎓</span> All Students</a></li>
+                <li><a href="requests.html"><span class="nav-icon">📝</span> Signup Requests</a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar" id="sidebar-avatar">A</div>
+                <div>
+                    <div class="user-name" id="sidebar-name">Admin</div>
+                    <div class="user-role" id="sidebar-role">Admin</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-header">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+                <h1 class="page-title">All Students</h1>
+            </div>
+            <div class="header-actions">
+                <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+                <button class="btn btn-primary btn-sm">+ Add Student</button>
+                <button class="btn btn-danger btn-sm" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div class="content-body">
+            <div class="search-bar" style="margin-bottom: 24px; max-width: 500px;">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="studentSearch" placeholder="Search by name, ID, or email...">
+            </div>
+
+            <div class="table-container">
+                <table class="data-table" id="studentsTable">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Field</th>
+                            <th>Semester</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>ST-2024001</strong></td>
+                            <td>John Anderson</td>
+                            <td>john.a@sas.edu</td>
+                            <td>Computer Science</td>
+                            <td>4th</td>
+                            <td><span class="status-badge active">Active</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-secondary" onclick="showToast('Viewing student', 'info')">👁️</button>
+                                <button class="btn btn-sm btn-secondary" onclick="showToast('Edit mode', 'info')">✏️</button>
+                                <button class="btn btn-sm btn-danger" onclick="showToast('Student removed', 'error')">🗑️</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>ST-2024002</strong></td>
+                            <td>Emily Chen</td>
+                            <td>emily.c@sas.edu</td>
+                            <td>Mathematics</td>
+                            <td>3rd</td>
+                            <td><span class="status-badge active">Active</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-secondary" onclick="showToast('Viewing student', 'info')">👁️</button>
+                                <button class="btn btn-sm btn-secondary" onclick="showToast('Edit mode', 'info')">✏️</button>
+                                <button class="btn btn-sm btn-danger" onclick="showToast('Student removed', 'error')">🗑️</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>ST-2024003</strong></td>
+                            <td>Michael Park</td>
+                            <td>michael.p@sas.edu</td>
+                            <td>Physics</td>
+                            <td>5th</td>
+                            <td><span class="status-badge active">Active</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-secondary" onclick="showToast('Viewing student', 'info')">👁️</button>
+                                <button class="btn btn-sm btn-secondary" onclick="showToast('Edit mode', 'info')">✏️</button>
+                                <button class="btn btn-sm btn-danger" onclick="showToast('Student removed', 'error')">🗑️</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>ST-2024004</strong></td>
+                            <td>Sarah Mitchell</td>
+                            <td>sarah.m@sas.edu</td>
+                            <td>Computer Science</td>
+                            <td>2nd</td>
+                            <td><span class="status-badge pending">Pending</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-secondary" onclick="showToast('Viewing student', 'info')">👁️</button>
+                                <button class="btn btn-sm btn-secondary" onclick="showToast('Edit mode', 'info')">✏️</button>
+                                <button class="btn btn-sm btn-danger" onclick="showToast('Student removed', 'error')">🗑️</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>ST-2024005</strong></td>
+                            <td>David Lee</td>
+                            <td>david.l@sas.edu</td>
+                            <td>Engineering</td>
+                            <td>6th</td>
+                            <td><span class="status-badge inactive">Inactive</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-secondary" onclick="showToast('Viewing student', 'info')">👁️</button>
+                                <button class="btn btn-sm btn-secondary" onclick="showToast('Edit mode', 'info')">✏️</button>
+                                <button class="btn btn-sm btn-danger" onclick="showToast('Student removed', 'error')">🗑️</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="../../js/main.js"></script>
+    <script>filterTable('studentSearch', 'studentsTable');</script>
+</body>
+</html>

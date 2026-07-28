@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grades - SAS University</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .grade-circle { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; margin: 0 auto; }
+        .grade-a { background: var(--success-light); color: var(--success); }
+        .grade-b { background: var(--info-light); color: var(--info); }
+        .grade-c { background: var(--warning-light); color: var(--warning); }
+        .grade-f { background: var(--danger-light); color: var(--danger); }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">SAS</div>
+                <div>
+                    <div class="logo-text">SAS University</div>
+                    <div class="logo-sub">Student Portal</div>
+                </div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a></li>
+                <li><a href="profile.html"><span class="nav-icon">👤</span> Profile</a></li>
+                <li><a href="courses.html"><span class="nav-icon">📚</span> My Courses</a></li>
+                <li><a href="enrollment.html"><span class="nav-icon">📝</span> Enrollment</a></li>
+                <li><a href="grades.html" class="active"><span class="nav-icon">📊</span> Grades</a></li>
+                <li><a href="schedule.html"><span class="nav-icon">📅</span> Schedule</a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar" id="sidebar-avatar">S</div>
+                <div>
+                    <div class="user-name" id="sidebar-name">Student</div>
+                    <div class="user-role" id="sidebar-role">Student</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-header">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+                <h1 class="page-title">My Grades</h1>
+            </div>
+            <div class="header-actions">
+                <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+                <button class="btn btn-danger btn-sm" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div class="content-body">
+            <div class="stats-grid" style="margin-bottom: 24px;">
+                <div class="stat-card">
+                    <div class="stat-icon blue">📊</div>
+                    <div class="stat-value">3.36</div>
+                    <div class="stat-label">Current GPA</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">✅</div>
+                    <div class="stat-value">84.2%</div>
+                    <div class="stat-label">Average Score</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">📚</div>
+                    <div class="stat-value">15</div>
+                    <div class="stat-label">Credits This Semester</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red">🎯</div>
+                    <div class="stat-value">84</div>
+                    <div class="stat-label">Credits Completed</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Current Semester Grades</h3>
+                    <select class="form-select" style="width: auto; min-width: 150px;">
+                        <option>Fall 2024</option>
+                        <option>Spring 2024</option>
+                        <option>Fall 2023</option>
+                    </select>
+                </div>
+                <div class="card-body" style="padding: 0;">
+                    <div class="table-container" style="border: none;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Course</th>
+                                    <th style="text-align: center;">Midterm</th>
+                                    <th style="text-align: center;">Final</th>
+                                    <th style="text-align: center;">Assignments</th>
+                                    <th style="text-align: center;">Project</th>
+                                    <th style="text-align: center;">Total</th>
+                                    <th style="text-align: center;">Grade</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>CS-301</strong><br><small>Advanced Algorithms</small></td>
+                                    <td style="text-align: center;">16.0</td>
+                                    <td style="text-align: center;">17.0</td>
+                                    <td style="text-align: center;">18.0</td>
+                                    <td style="text-align: center;">15.0</td>
+                                    <td style="text-align: center; font-weight: 700;">16.50</td>
+                                    <td style="text-align: center;"><div class="grade-circle grade-b">B+</div></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>MATH-205</strong><br><small>Linear Algebra</small></td>
+                                    <td style="text-align: center;">15.0</td>
+                                    <td style="text-align: center;">14.0</td>
+                                    <td style="text-align: center;">16.0</td>
+                                    <td style="text-align: center;">13.0</td>
+                                    <td style="text-align: center; font-weight: 700;">14.50</td>
+                                    <td style="text-align: center;"><div class="grade-circle grade-b">B</div></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>PHY-401</strong><br><small>Quantum Mechanics</small></td>
+                                    <td style="text-align: center;">14.0</td>
+                                    <td style="text-align: center;">13.0</td>
+                                    <td style="text-align: center;">15.0</td>
+                                    <td style="text-align: center;">12.0</td>
+                                    <td style="text-align: center; font-weight: 700;">13.50</td>
+                                    <td style="text-align: center;"><div class="grade-circle grade-c">C+</div></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>ENG-102</strong><br><small>Technical Writing</small></td>
+                                    <td style="text-align: center;">18.0</td>
+                                    <td style="text-align: center;">17.0</td>
+                                    <td style="text-align: center;">19.0</td>
+                                    <td style="text-align: center;">16.0</td>
+                                    <td style="text-align: center; font-weight: 700;">17.50</td>
+                                    <td style="text-align: center;"><div class="grade-circle grade-a">A</div></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>CS-201</strong><br><small>Data Structures</small></td>
+                                    <td style="text-align: center;">12.0</td>
+                                    <td style="text-align: center;">11.0</td>
+                                    <td style="text-align: center;">13.0</td>
+                                    <td style="text-align: center;">10.0</td>
+                                    <td style="text-align: center; font-weight: 700;">11.50</td>
+                                    <td style="text-align: center;"><div class="grade-circle grade-c">C</div></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 24px;">
+                <div class="card-header">
+                    <h3>Grade Distribution</h3>
+                </div>
+                <div class="card-body">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px;">
+                        <div style="text-align: center; padding: 20px; background: var(--bg-tertiary); border-radius: var(--radius);">
+                            <div style="font-size: 32px; font-weight: 700; color: var(--success);">1</div>
+                            <div style="font-size: 14px; color: var(--text-secondary); margin-top: 4px;">A Grades</div>
+                        </div>
+                        <div style="text-align: center; padding: 20px; background: var(--bg-tertiary); border-radius: var(--radius);">
+                            <div style="font-size: 32px; font-weight: 700; color: var(--info);">2</div>
+                            <div style="font-size: 14px; color: var(--text-secondary); margin-top: 4px;">B Grades</div>
+                        </div>
+                        <div style="text-align: center; padding: 20px; background: var(--bg-tertiary); border-radius: var(--radius);">
+                            <div style="font-size: 32px; font-weight: 700; color: var(--warning);">2</div>
+                            <div style="font-size: 14px; color: var(--text-secondary); margin-top: 4px;">C Grades</div>
+                        </div>
+                        <div style="text-align: center; padding: 20px; background: var(--bg-tertiary); border-radius: var(--radius);">
+                            <div style="font-size: 32px; font-weight: 700; color: var(--danger);">0</div>
+                            <div style="font-size: 14px; color: var(--text-secondary); margin-top: 4px;">F Grades</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../../js/main.js"></script>
+</body>
+</html>

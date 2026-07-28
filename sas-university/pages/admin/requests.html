@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup Requests - SAS University</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">SAS</div>
+                <div>
+                    <div class="logo-text">SAS University</div>
+                    <div class="logo-sub">Admin Portal</div>
+                </div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a></li>
+                <li><a href="profile.html"><span class="nav-icon">👤</span> Profile</a></li>
+                <li><a href="courses.html"><span class="nav-icon">📚</span> All Courses</a></li>
+                <li><a href="students.html"><span class="nav-icon">🎓</span> All Students</a></li>
+                <li><a href="requests.html" class="active"><span class="nav-icon">📝</span> Signup Requests</a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar" id="sidebar-avatar">A</div>
+                <div>
+                    <div class="user-name" id="sidebar-name">Admin</div>
+                    <div class="user-role" id="sidebar-role">Admin</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-header">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+                <h1 class="page-title">Signup Requests</h1>
+            </div>
+            <div class="header-actions">
+                <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+                <button class="btn btn-danger btn-sm" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div class="content-body">
+            <div class="stats-grid" style="margin-bottom: 24px;">
+                <div class="stat-card">
+                    <div class="stat-icon orange">📝</div>
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Pending Requests</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">✅</div>
+                    <div class="stat-value">48</div>
+                    <div class="stat-label">Approved Today</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red">❌</div>
+                    <div class="stat-value">3</div>
+                    <div class="stat-label">Rejected Today</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Pending Signup Requests</h3>
+                    <div class="search-bar" style="max-width: 300px;">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="requestSearch" placeholder="Search requests...">
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="request-item">
+                        <div class="request-avatar">SM</div>
+                        <div class="request-info">
+                            <div class="request-name">Sarah Mitchell</div>
+                            <div class="request-detail">Student • Computer Science • Bachelor's • sarah.m@email.com</div>
+                        </div>
+                        <div class="request-actions">
+                            <button class="btn btn-success btn-sm" onclick="showToast('Request approved', 'success')">Approve</button>
+                            <button class="btn btn-danger btn-sm" onclick="showToast('Request rejected', 'error')">Reject</button>
+                            <button class="btn btn-secondary btn-sm" onclick="showToast('Viewing details', 'info')">View</button>
+                        </div>
+                    </div>
+                    <div class="request-item">
+                        <div class="request-avatar">DJ</div>
+                        <div class="request-info">
+                            <div class="request-name">Dr. James Wilson</div>
+                            <div class="request-detail">Professor • Mathematics • Engineering Dept • j.wilson@email.com</div>
+                        </div>
+                        <div class="request-actions">
+                            <button class="btn btn-success btn-sm" onclick="showToast('Request approved', 'success')">Approve</button>
+                            <button class="btn btn-danger btn-sm" onclick="showToast('Request rejected', 'error')">Reject</button>
+                            <button class="btn btn-secondary btn-sm" onclick="showToast('Viewing details', 'info')">View</button>
+                        </div>
+                    </div>
+                    <div class="request-item">
+                        <div class="request-avatar">AK</div>
+                        <div class="request-info">
+                            <div class="request-name">Alex Kim</div>
+                            <div class="request-detail">Student • Physics • Master's • alex.k@email.com</div>
+                        </div>
+                        <div class="request-actions">
+                            <button class="btn btn-success btn-sm" onclick="showToast('Request approved', 'success')">Approve</button>
+                            <button class="btn btn-danger btn-sm" onclick="showToast('Request rejected', 'error')">Reject</button>
+                            <button class="btn btn-secondary btn-sm" onclick="showToast('Viewing details', 'info')">View</button>
+                        </div>
+                    </div>
+                    <div class="request-item">
+                        <div class="request-avatar">LR</div>
+                        <div class="request-info">
+                            <div class="request-name">Lisa Rodriguez</div>
+                            <div class="request-detail">Student • Engineering • Bachelor's • lisa.r@email.com</div>
+                        </div>
+                        <div class="request-actions">
+                            <button class="btn btn-success btn-sm" onclick="showToast('Request approved', 'success')">Approve</button>
+                            <button class="btn btn-danger btn-sm" onclick="showToast('Request rejected', 'error')">Reject</button>
+                            <button class="btn btn-secondary btn-sm" onclick="showToast('Viewing details', 'info')">View</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Courses - SAS University</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">SAS</div>
+                <div>
+                    <div class="logo-text">SAS University</div>
+                    <div class="logo-sub">Admin Portal</div>
+                </div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a></li>
+                <li><a href="profile.html"><span class="nav-icon">👤</span> Profile</a></li>
+                <li><a href="courses.html" class="active"><span class="nav-icon">📚</span> All Courses</a></li>
+                <li><a href="students.html"><span class="nav-icon">🎓</span> All Students</a></li>
+                <li><a href="requests.html"><span class="nav-icon">📝</span> Signup Requests</a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar" id="sidebar-avatar">A</div>
+                <div>
+                    <div class="user-name" id="sidebar-name">Admin</div>
+                    <div class="user-role" id="sidebar-role">Admin</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-header">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+                <h1 class="page-title">All Courses</h1>
+            </div>
+            <div class="header-actions">
+                <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+                <button class="btn btn-primary btn-sm" onclick="openModal('addCourseModal')">+ Add Course</button>
+                <button class="btn btn-danger btn-sm" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div class="content-body">
+            <div class="search-bar" style="margin-bottom: 24px; max-width: 500px;">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="courseSearch" placeholder="Search by course name, code, or instructor...">
+            </div>
+
+            <div class="table-container">
+                <table class="data-table" id="coursesTable">
+                    <thead>
+                        <tr>
+                            <th>Course Code</th>
+                            <th>Course Name</th>
+                            <th>Instructor</th>
+                            <th>Units</th>
+                            <th>Students</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>CS-301</strong></td>
+                            <td>Advanced Algorithms</td>
+                            <td>Dr. Smith</td>
+                            <td>3</td>
+                            <td>45</td>
+                            <td><span class="status-badge active">Active</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-secondary" onclick="showToast('Viewing course details', 'info')">👁️</button>
+                                <button class="btn btn-sm btn-secondary" onclick="showToast('Edit mode', 'info')">✏️</button>
+                                <button class="btn btn-sm btn-danger" onclick="showToast('Course deleted', 'error')">🗑️</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>MATH-205</strong></td>
+                            <td>Linear Algebra</td>
+                            <td>Prof. Johnson</td>
+                            <td>4</td>
+                            <td>38</td>
+                            <td><span class="status-badge active">Active</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-secondary" onclick="showToast('Viewing course details', 'info')">👁️</button>
+                                <button class="btn btn-sm btn-secondary" onclick="showToast('Edit mode', 'info')">✏️</button>
+                                <button class="btn btn-sm btn-danger" onclick="showToast('Course deleted', 'error')">🗑️</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>PHY-401</strong></td>
+                            <td>Quantum Mechanics</td>
+                            <td>Dr. Brown</td>
+                            <td>3</td>
+                            <td>22</td>
+                            <td><span class="status-badge active">Active</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-secondary" onclick="showToast('Viewing course details', 'info')">👁️</button>
+                                <button class="btn btn-sm btn-secondary" onclick="showToast('Edit mode', 'info')">✏️</button>
+                                <button class="btn btn-sm btn-danger" onclick="showToast('Course deleted', 'error')">🗑️</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>ENG-102</strong></td>
+                            <td>Technical Writing</td>
+                            <td>Prof. Davis</td>
+                            <td>2</td>
+                            <td>60</td>
+                            <td><span class="status-badge active">Active</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-secondary" onclick="showToast('Viewing course details', 'info')">👁️</button>
+                                <button class="btn btn-sm btn-secondary" onclick="showToast('Edit mode', 'info')">✏️</button>
+                                <button class="btn btn-sm btn-danger" onclick="showToast('Course deleted', 'error')">🗑️</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>CS-201</strong></td>
+                            <td>Data Structures</td>
+                            <td>Dr. Wilson</td>
+                            <td>3</td>
+                            <td>55</td>
+                            <td><span class="status-badge pending">Pending</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-secondary" onclick="showToast('Viewing course details', 'info')">👁️</button>
+                                <button class="btn btn-sm btn-secondary" onclick="showToast('Edit mode', 'info')">✏️</button>
+                                <button class="btn btn-sm btn-danger" onclick="showToast('Course deleted', 'error')">🗑️</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="addCourseModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Add New Course</h3>
+                <button class="modal-close" onclick="closeModal('addCourseModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group"><label class="form-label">Course Code</label><input type="text" class="form-input" placeholder="e.g. CS-301"></div>
+                <div class="form-group"><label class="form-label">Course Name</label><input type="text" class="form-input" placeholder="Course name"></div>
+                <div class="form-group"><label class="form-label">Instructor</label><select class="form-select"><option>Select Instructor</option><option>Dr. Smith</option><option>Prof. Johnson</option><option>Dr. Brown</option></select></div>
+                <div class="form-group"><label class="form-label">Units</label><input type="number" class="form-input" placeholder="3"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('addCourseModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="closeModal('addCourseModal'); showToast('Course added successfully', 'success')">Add Course</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/main.js"></script>
+    <script>filterTable('courseSearch', 'coursesTable');</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule - SAS University</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">SAS</div>
+                <div>
+                    <div class="logo-text">SAS University</div>
+                    <div class="logo-sub">Professor Portal</div>
+                </div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a></li>
+                <li><a href="profile.html"><span class="nav-icon">👤</span> Profile</a></li>
+                <li><a href="courses.html"><span class="nav-icon">📚</span> My Courses</a></li>
+                <li><a href="enrollment.html"><span class="nav-icon">📝</span> Enrollment</a></li>
+                <li><a href="schedule.html" class="active"><span class="nav-icon">📅</span> Schedule</a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar" id="sidebar-avatar">P</div>
+                <div>
+                    <div class="user-name" id="sidebar-name">Professor</div>
+                    <div class="user-role" id="sidebar-role">Professor</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-header">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+                <h1 class="page-title">Schedule</h1>
+            </div>
+            <div class="header-actions">
+                <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+                <button class="btn btn-primary btn-sm" onclick="openModal('addSessionModal')">+ Add Session</button>
+                <button class="btn btn-danger btn-sm" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div class="content-body">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Weekly Teaching Schedule</h3>
+                    <div style="display: flex; gap: 12px; align-items: center;">
+                        <span style="display: flex; align-items: center; gap: 6px; font-size: 13px;"><span style="width: 12px; height: 12px; background: var(--accent-light); border-radius: 3px; display: inline-block;"></span> Lecture</span>
+                        <span style="display: flex; align-items: center; gap: 6px; font-size: 13px;"><span style="width: 12px; height: 12px; background: var(--success-light); border-radius: 3px; display: inline-block;"></span> Lab</span>
+                        <span style="display: flex; align-items: center; gap: 6px; font-size: 13px;"><span style="width: 12px; height: 12px; background: var(--warning-light); border-radius: 3px; display: inline-block;"></span> Exam</span>
+                    </div>
+                </div>
+                <div class="card-body" style="padding: 0; overflow-x: auto;">
+                    <table class="schedule-table" style="min-width: 800px;">
+                        <thead>
+                            <tr>
+                                <th style="width: 80px;">Time</th>
+                                <th>Monday</th>
+                                <th>Tuesday</th>
+                                <th>Wednesday</th>
+                                <th>Thursday</th>
+                                <th>Friday</th>
+                                <th>Saturday</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="time-slot">8:00 - 9:30</td>
+                                <td class="course-slot" style="background: var(--accent-light); color: var(--accent-secondary);">CS-301<br><small>Advanced Algorithms<br>Hall A-102</small></td>
+                                <td>-</td>
+                                <td class="course-slot" style="background: var(--accent-light); color: var(--accent-secondary);">CS-301<br><small>Advanced Algorithms<br>Hall A-102</small></td>
+                                <td>-</td>
+                                <td class="course-slot" style="background: var(--accent-light); color: var(--accent-secondary);">CS-301<br><small>Advanced Algorithms<br>Hall A-102</small></td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td class="time-slot">9:30 - 11:00</td>
+                                <td>-</td>
+                                <td class="course-slot" style="background: var(--success-light); color: var(--success);">CS-201<br><small>Data Structures<br>Lab B-205</small></td>
+                                <td>-</td>
+                                <td class="course-slot" style="background: var(--success-light); color: var(--success);">CS-201<br><small>Data Structures<br>Lab B-205</small></td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td class="time-slot">11:00 - 12:30</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td class="course-slot" style="background: var(--warning-light); color: var(--warning);">CS-401<br><small>Machine Learning<br>Lab C-301</small></td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td class="time-slot">12:30 - 14:00</td>
+                                <td colspan="6" style="background: var(--bg-tertiary); color: var(--text-muted); font-weight: 600;">LUNCH BREAK</td>
+                            </tr>
+                            <tr>
+                                <td class="time-slot">14:00 - 15:30</td>
+                                <td class="course-slot" style="background: var(--accent-light); color: var(--accent-secondary);">CS-101<br><small>Intro to Programming<br>Hall A-101</small></td>
+                                <td>-</td>
+                                <td class="course-slot" style="background: var(--accent-light); color: var(--accent-secondary);">CS-101<br><small>Intro to Programming<br>Hall A-101</small></td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td class="time-slot">15:30 - 17:00</td>
+                                <td>-</td>
+                                <td class="course-slot" style="background: var(--warning-light); color: var(--warning);">CS-501<br><small>Distributed Systems<br>Hall B-302</small></td>
+                                <td>-</td>
+                                <td class="course-slot" style="background: var(--warning-light); color: var(--warning);">CS-501<br><small>Distributed Systems<br>Hall B-302</small></td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="addSessionModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Add New Session</h3>
+                <button class="modal-close" onclick="closeModal('addSessionModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Course</label>
+                    <select class="form-select">
+                        <option>Select Course</option>
+                        <option>CS-301 - Advanced Algorithms</option>
+                        <option>CS-201 - Data Structures</option>
+                        <option>CS-401 - Machine Learning</option>
+                        <option>CS-101 - Intro to Programming</option>
+                        <option>CS-501 - Distributed Systems</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Day</label>
+                    <select class="form-select">
+                        <option>Monday</option>
+                        <option>Tuesday</option>
+                        <option>Wednesday</option>
+                        <option>Thursday</option>
+                        <option>Friday</option>
+                        <option>Saturday</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Start Time</label>
+                    <input type="time" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">End Time</label>
+                    <input type="time" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Location</label>
+                    <input type="text" class="form-input" placeholder="e.g. Hall A-102">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Session Type</label>
+                    <select class="form-select">
+                        <option>Lecture</option>
+                        <option>Lab</option>
+                        <option>Exam</option>
+                        <option>Workshop</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('addSessionModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="closeModal('addSessionModal'); showToast('Session added successfully', 'success')">Add Session</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/main.js"></script>
+</body>
+</html>
